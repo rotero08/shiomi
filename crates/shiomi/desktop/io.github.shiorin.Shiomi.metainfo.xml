@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- What the shops for programs on Linux (Discover, GNOME Software and others) say about Shiomi. -->
+<component type="desktop-application">
+  <id>io.github.shiorin.Shiomi</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <name>Shiomi</name>
+  <summary>Makes your games bigger and sharper</summary>
+  <summary xml:lang="es">Hace tus juegos más grandes y nítidos</summary>
+  <developer id="io.github.rotero08">
+    <name>delfostdev</name>
+  </developer>
+  <description>
+    <p>Shiomi makes visual novels and other drawn games fill your screen, with clear lines and letters. Start your game as a window, press one key, and play on. The same key makes it normal again.</p>
+    <p xml:lang="es">Shiomi hace que las novelas visuales y otros juegos dibujados llenen la pantalla, con líneas y letras claras. Abre el juego en una ventana, pulsa una tecla y sigue jugando. La misma tecla lo deja como estaba.</p>
+    <ul>
+      <li>The whole screen, or a window of any size</li>
+      <li xml:lang="es">Toda la pantalla, o una ventana de cualquier tamaño</li>
+      <li>Nine filters, from light ones to small trained models for drawings</li>
+      <li xml:lang="es">Nueve filtros, desde los más ligeros hasta pequeños modelos entrenados para dibujos</li>
+      <li>It remembers what you chose for each game</li>
+      <li xml:lang="es">Recuerda lo que elegiste para cada juego</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">io.github.shiorin.Shiomi.desktop</launchable>
+  <url type="homepage">https://shiomi.delfost.workers.dev</url>
+  <url type="vcs-browser">https://github.com/delfostdev/shiomi</url>
+  <url type="bugtracker">https://github.com/delfostdev/shiomi/issues</url>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.0" date="2026-12-30"/>
+  </releases>
+</component>

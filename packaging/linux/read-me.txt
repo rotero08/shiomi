@@ -1,0 +1,80 @@
+Shiomi makes the games that you play bigger and sharper.
+(Español: más abajo.)
+
+
+HOW TO START
+
+1. Unpack the whole folder "Shiomi" to a place that you like. Everything in it has to stay together.
+2. Start "shiomi" in this folder with a double click. If nothing happens, open a terminal in the folder and type ./shiomi
+   From then on Shiomi also stands in the menu of your desktop.
+3. Start your game as a window, not in the game's own full screen.
+4. Click on the game and press the key. The same key switches it off again.
+
+                                        on KDE              on other desktops
+   bigger, and normal again             Super + U           Super + Shift + U
+   full screen or window                Super + F           Super + Shift + F
+   the bar with the settings            Super + Shift + B   Super + Shift + B
+   save a picture of the game           Super + Shift + P   Super + Shift + I
+
+You can change the keys in Shiomi's settings. If your desktop already uses one of them itself, the game does not get big:
+then choose another one. More settings, and a list of your games, are in Shiomi's window.
+
+
+GOOD TO KNOW
+
+It needs a computer with an Intel or AMD processor (64 bit) and a graphics driver with Vulkan and OpenGL ES 3.1. On Sway,
+Hyprland, labwc, Wayfire, niri, COSMIC, Cinnamon and KDE Plasma older than 6.5 the big picture goes away while another program is in
+front, and comes back with the game.
+
+
+TO REMOVE IT
+
+Switch off "Start with the computer" in Shiomi's settings, end Shiomi, and delete this folder. Then it is gone from the menu
+too. Your settings stand in ~/.config/shiomi and ~/.local/share/shiomi. In ~/.local/share there are also two small icons
+and the entry for the menu, their names begin with io.github.shiorin.Shiomi.
+
+
+Shiomi is free software under the GPL, version 3. Its source code stands where you got this file. The work of others in it
+stands in the folder "licences".
+
+
+--------------------------------------------------------------------------------
+
+
+Shiomi hace más grandes y más nítidos los juegos.
+
+
+CÓMO EMPEZAR
+
+1. Extrae toda la carpeta "Shiomi" donde quieras. Todo lo que contiene tiene que quedarse junto.
+2. Abre "shiomi" en esta carpeta con un doble clic. Si no pasa nada, abre una terminal en la carpeta y escribe ./shiomi
+   Desde entonces Shiomi también aparece en el menú de tu escritorio.
+3. Abre el juego en una ventana, no en la pantalla completa del propio juego.
+4. Haz clic en el juego y pulsa la tecla. La misma tecla lo apaga.
+
+                                        en KDE              en otros escritorios
+   más grande, y normal otra vez        Super + U           Super + Mayús + U
+   pantalla completa o ventana          Super + F           Super + Mayús + F
+   la barra con los ajustes             Super + Mayús + B   Super + Mayús + B
+   guardar una imagen del juego         Super + Mayús + P   Super + Mayús + I
+
+Puedes cambiar las teclas en los ajustes de Shiomi. Si tu escritorio ya usa una de ellas, el juego no se agranda: elige
+entonces otra. En la ventana de Shiomi hay más ajustes y la lista de tus juegos.
+
+
+BUENO SABERLO
+
+Hace falta un equipo con procesador Intel o AMD (64 bits) y un controlador gráfico con Vulkan y OpenGL ES 3.1. En Sway,
+Hyprland, labwc, Wayfire, niri, COSMIC, Cinnamon y KDE Plasma anterior a 6.5, la imagen grande desaparece mientras hay otro programa
+delante, y vuelve con el juego.
+
+
+PARA QUITARLO
+
+Apaga "Abrir con el equipo" en los ajustes de Shiomi, termina Shiomi y borra esta carpeta. Entonces también desaparece del
+menú. Tus ajustes están en ~/.config/shiomi y ~/.local/share/shiomi. En ~/.local/share quedan además dos iconos pequeños y la
+entrada del menú, sus nombres empiezan por io.github.shiorin.Shiomi.
+
+
+Shiomi es software libre con la licencia GPL, versión 3. Su código fuente está donde has descargado este archivo. El trabajo
+de otros que contiene está en la carpeta "licences".

@@ -1,0 +1,395 @@
+# English	Español. One line for each sentence, {} stands for a value. "word|meaning": the meaning is only for us.
+# The menu and the list of games
+Games	Juegos
+Filters	Filtros
+New games	Juegos nuevos
+Settings	Ajustes
+My games	Mis juegos
+{} makes the game in front big.	{} agranda el juego que está delante.
+Every game that you make big once is remembered here.	Aquí queda cada juego que agrandas una vez.
+Start a game as always and press {} in it. It gets big, and from then on it stands here.	Abre un juego como siempre y pulsa {} en él. Se agranda y, desde entonces, aparece aquí.
+Start a game as always. Then press the button above and click on the game: it gets big and stands here.	Abre un juego como siempre. Luego pulsa el botón de arriba y haz clic en el juego: se agranda y aparece aquí.
+{}… click on your game	{}… haz clic en tu juego
+Big in {} seconds	Agrandar en {} segundos
+Press it, then click on your game	Púlsalo y haz clic en tu juego
+Last played	Últimos jugados
+By name	Por nombre
+Add a game	Añadir un juego
+Add this game	Añadir este juego
+Which window is your game?	¿Qué ventana es tu juego?
+No other window is open that can be made big.	No hay otra ventana abierta que se pueda agrandar.
+When it does not run now	Si ahora no está abierto
+Choose the file of the game	Elegir el archivo del juego
+# The page of a game
+Running · the game’s own picture is {}×{}	En marcha · la imagen original mide {}×{}
+Not running · the game’s own picture is {}×{}	Cerrado · la imagen original mide {}×{}
+Running	En marcha
+Not played yet	Sin jugar todavía
+No picture yet	Sin imagen todavía
+bigger	de aumento
+on your screen	en tu pantalla
+for one picture	por imagen
+Start the game	Abrir el juego
+Make it big	Agrandar
+Back to normal	Tamaño normal
+Full screen	Pantalla completa
+Window	Ventana
+More	Más
+Rename	Cambiar el nombre
+Name of the game	Nombre del juego
+Save	Guardar
+Cancel	Cancelar
+Same options as new games	Las opciones de los juegos nuevos
+Copy the options of another game	Copiar las opciones de otro juego
+They replace the ones of {}.	Sustituyen a las de {}.
+Now it has the options of {}.	Ahora tiene las opciones de {}.
+Open its folder	Abrir su carpeta
+Remove from the list	Quitar de la lista
+Remove {}?	¿Quitar {}?
+Only its options are deleted. The game itself stays.	Solo se borran sus opciones. El juego se queda.
+Remove	Quitar
+Filter	Filtro
+Compare all	Comparar todos
+Compare	Comparar
+First	Primera
+Newest	Última
+Sharpness	Nitidez
+A lighter filter works right now: {}	Ahora trabaja un filtro más ligero: {}
+Own picture	Imagen original
+The picture comes when you make the game big for the first time.	La imagen aparece cuando agrandas el juego por primera vez.
+A game without a name	Un juego sin nombre
+# Filters
+4x24, or lighter where that is enough	4x24, o más ligero donde eso basta
+For games made of big dots	Para juegos de píxeles grandes
+None|no filter	Ninguno
+Only bigger, nothing else	Solo más grande, nada más
+For very weak computers	Para equipos muy lentos
+For 3D games	Para juegos en 3D
+For weak computers	Para equipos lentos
+Lighter than 4x24	Más ligero que 4x24
+Another look	Otro aspecto
+Sharp, and quick enough for films	Nítido y rápido para videos
+Another look, and sharper	Otro aspecto, más nítido
+The sharpest	El más nítido
+Sharp, but too slow for films here	Nítido, lento para videos aquí
+Another look, too slow for films	Otro aspecto, lento para videos
+{}, too slow for films	{}, lento para videos
+My filter: {}	Mi filtro: {}
+Soft	Suave
+Hard dots	Píxeles nítidos
+A filter that is gone	Un filtro que ya no existe
+{} ms	{} ms
+< 0.1 ms	< 0,1 ms
+Move the square, or pull it bigger: below you see that part with every filter. Click a filter to use it for this game.	Mueve el cuadro o agrándalo: abajo ves esa parte con cada filtro. Haz clic en un filtro para usarlo en este juego.
+My filters	Mis filtros
+My filter	Mi filtro
+Several steps, one after the other. You find them in the list of every game.	Varios pasos, uno tras otro. Los encuentras en la lista de cada juego.
+You have none yet.	Todavía no tienes ninguno.
+New filter	Filtro nuevo
+What should it start with?	¿Con qué empieza?
+Only one step	Un solo paso
+A copy of {}	Una copia de {}
+{}, copy	{}, copia
+Load from a file	Cargar de un archivo
+Load this filter	Cargar este filtro
+not used	sin uso
+used by 1 game	usado por 1 juego
+used by {} games	usado por {} juegos
+# Making a filter
+Make it bigger	Agrandar la imagen
+Sharper	Más nítido
+Thinner lines	Líneas más finas
+Less noise	Menos ruido
+Smooth colour steps	Degradados suaves
+Colours	Colores
+Old television	Televisor antiguo
+Twice as big, with one of the trained filters	El doble, con uno de los filtros entrenados
+Clearer edges	Bordes más claros
+Less heavy black lines in drawings	Dibujos con líneas negras menos gruesas
+For pictures that were saved badly	Para imágenes mal guardadas
+No stripes in the sky	Sin franjas en el cielo
+Brightness, contrast, strength	Brillo, contraste, intensidad
+Dark lines, as on a glass tube	Líneas oscuras, como en una pantalla de tubo
+Clear and quick	Claro y rápido
+Soft edges	Bordes suaves
+Every dot stays a sharp block	Cada píxel queda como un bloque nítido
+Strength	Intensidad
+Strength|colours	Intensidad
+Brightness	Brillo
+Contrast	Contraste
+Dark parts	Zonas oscuras
+Switch this step off	Apagar este paso
+Switch this step on	Encender este paso
+Move up	Subir
+Move down	Bajar
+Remove this step	Quitar este paso
+Add a step	Añadir un paso
+More steps would only cost time.	Más pasos solo costarían tiempo.
+At the end: fit to the window	Al final: ajustar a la ventana
+One picture takes about {}.	Una imagen tarda unos {}.
+{} uses it	{} lo usa
+Use it for {}	Usarlo en {}
+Make a copy	Hacer una copia
+Save to a file	Guardar en un archivo
+No game uses it.	Ningún juego lo usa.
+It is {}. {} takes its place.	Está {}. Lo sustituye {}.
+# The options of a game
+Size and place	Tamaño y lugar
+Mouse pointer	Puntero del ratón
+Speed	Velocidad
+Bar over the game	Barra sobre el juego
+Start	Inicio
+Size as a window	Tamaño como ventana
+You can also pull at the edge of the window.	También puedes tirar del borde de la ventana.
+As last time	Como la última vez
+When the screen has another shape	Si la pantalla tiene otra forma
+Whole steps keep big dots even. Stretch pulls the picture out of shape.	Los pasos enteros mantienen iguales los píxeles grandes. Estirar deforma la imagen.
+Keep the shape	Mantener la forma
+Whole steps	Pasos enteros
+Stretch	Estirar
+Place on the screen	Lugar en la pantalla
+In full screen, when black edges are left.	En pantalla completa, cuando quedan bordes negros.
+Top left	Arriba a la izquierda
+Top	Arriba
+Top right	Arriba a la derecha
+Left	Izquierda
+Middle	Centro
+Right	Derecha
+Bottom left	Abajo a la izquierda
+Bottom	Abajo
+Bottom right	Abajo a la derecha
+Screen for full screen	Pantalla para la pantalla completa
+The one with the game	La que tiene el juego
+Cut edges off	Recortar los bordes
+For games with an ugly edge. In dots of the game.	Para juegos con un borde feo. En píxeles del juego.
+Where it runs when Shiomi starts it	Dónde funciona cuando lo abre Shiomi
+Where it runs	Dónde funciona
+On a small screen of its own nothing disturbs it, and games that grow with the screen stay small.	En una pequeña pantalla propia nada lo molesta, y los juegos que crecen con la pantalla se quedan pequeños.
+On the desktop, as always	En el escritorio, como siempre
+On its own screen, of the best size	En su propia pantalla, del mejor tamaño
+On its own screen, of the best size: {}×{}	En su propia pantalla, del mejor tamaño: {}×{}
+On its own screen: {}×{}	En su propia pantalla: {}×{}
+Line for Steam	Línea para Steam
+Paste it into “Launch Options” of the game in Steam. Once is enough.	Pégala en «Parámetros de inicio» del juego en Steam (en Latinoamérica: «Configuraciones de lanzamiento»). Basta con una vez.
+Copy	Copiar
+The line is copied.	La línea está copiada.
+Open them in Steam	Abrirlas en Steam
+Steam could not be opened: {}	No se pudo abrir Steam: {}
+Mouse	Ratón
+Automatic	Automático
+Normal	Normal
+3D	3D
+Normal, when a game’s own pointer is too fast. 3D, when the mouse does not turn the view.	Normal, si el puntero propio de un juego va demasiado rápido. 3D, si el ratón no gira la vista.
+normal mouse	ratón normal
+mouse for 3D	ratón para 3D
+Size of the pointer	Tamaño del puntero
+As on the desktop	Como en el escritorio
+Grows with the game	Crece con el juego
+Edges of the pointer	Bordes del puntero
+When a game’s own pointer gets bigger.	Cuando se agranda el puntero propio de un juego.
+Smooth	Suaves
+Sharp dots	Píxeles nítidos
+Hide it when it stands still	Ocultarlo cuando está quieto
+Lighter filter when a film is too slow	Filtro más ligero si un video va lento
+Most pictures a second	Máximo de imágenes por segundo
+Fewer pictures save power.	Menos imágenes ahorran energía.
+Graphics card	Tarjeta gráfica
+It makes the picture bigger. Another one counts from the next start of the game.	Agranda la imagen. Un cambio vale desde el próximo inicio del juego.
+A card that is gone	Una tarjeta que ya no está
+No limit	Sin límite
+In full screen	En pantalla completa
+In a window	En una ventana
+Always	Siempre
+At the edge	En el borde
+Never	Nunca
+Pictures a second in the corner	Imágenes por segundo en la esquina
+When the game starts	Cuando se abre el juego
+Stay normal	Queda normal
+Bigger window	Ventana más grande
+Start command	Comando de inicio
+Shiomi finds it when the game runs.	Shiomi lo encuentra cuando el juego está abierto.
+Not known yet	Todavía no se conoce
+# The same in short, on the closed lines
+window {}×	ventana {}×
+window as last time	ventana como la última vez
+whole steps	pasos enteros
+stretched	estirado
+edges cut off	bordes recortados
+as on the desktop	como en el escritorio
+grows with the game	crece con el juego
+never hides	nunca se oculta
+hides after {} s	se oculta tras {} s
+lighter filter for films	filtro más ligero para videos
+always this filter	siempre este filtro
+no limit	sin límite
+at most {} a second	como máximo {} por segundo
+always there	siempre visible
+at the edge	en el borde
+never	nunca
+{} in full screen, {} in a window	{} en pantalla completa, {} en ventana
+numbers in the corner	números en la esquina
+stays normal	queda normal
+big at once	grande enseguida
+bigger window at once	ventana más grande enseguida
+1.25×	1,25×
+1.5×	1,5×
+# New games
+A game that you make big for the first time starts with these options. After that it has its own page, and you can change it there.	Un juego que agrandas por primera vez empieza con estas opciones. Después tiene su propia página, y ahí puedes cambiarlas.
+It gets big in	Se agranda en
+{} makes it	{} lo pone en
+A bigger window	Ventana más grande
+# The bar over the game
+Numbers	Números
+Keep the bar here	Dejar la barra aquí
+Take a picture	Capturar la imagen
+Put the game away	Minimizar el juego
+Normal size	Tamaño normal
+Lighter now: {}	Más ligero ahora: {}
+New pictures a second	Imágenes nuevas por segundo
+Time for one picture	Tiempo por imagen
+Added delay	Retraso añadido
+The game’s own picture	Imagen original del juego
+On your screen	En tu pantalla
+# Keys
+Keys	Teclas
+Big, or back to normal	Agrandar, o volver a lo normal
+Full screen or window	Pantalla completa o ventana
+Show or hide the bar	Mostrar u ocultar la barra
+Change	Cambiar
+No key	Sin tecla
+Press the new keys… Backspace: no key	Pulsa las teclas nuevas… Retroceso: sin tecla
+Use Super, Ctrl or Alt together with another key.	Usa Super, Ctrl o Alt junto con otra tecla.
+This key can't be used.	Esta tecla no se puede usar.
+{} is used for “{}” already.	{} ya se usa para «{}».
+{} is used already: {}.	{} ya está en uso: {}.
+{} does not work, because {} uses it. Choose another key in the settings.	{} no funciona porque la usa {}. Elige otra tecla en los ajustes.
+another program	otro programa
+Windows or another program	Windows u otro programa
+This desktop does not give keys to programs. In its own settings you can give a key to the command “{}”.	Este escritorio no da teclas a los programas. En sus propios ajustes puedes dar una tecla al comando «{}».
+The keys work while the game is in front. If one does nothing then, the desktop uses it itself: choose another one, or give a key to the command “{}” in the settings of the desktop.	Las teclas funcionan mientras el juego está delante. Si una no hace nada, es que la usa el propio escritorio: elige otra, o da una tecla al comando «{}» en los ajustes del escritorio.
+Without a key	Sin tecla
+Press it, then click on your game.	Púlsalo y haz clic en tu juego.
+Shift	Mayús
+Space	Espacio
+Insert	Insertar
+Delete	Suprimir
+Pause	Pausa
+Home	Inicio
+End	Fin
+Up	Arriba
+Down	Abajo
+PageUp	RePág
+PageDown	AvPág
+# Settings
+While a game is big	Mientras un juego está grande
+No messages from other programs	Sin avisos de otros programas
+The screen does not turn off	La pantalla no se apaga
+Pictures you take	Capturas
+Folder	Carpeta
+Every game gets its own folder in it.	Cada juego tiene ahí su propia carpeta.
+Open	Abrir
+Save pictures here	Guardar aquí las capturas
+Name	Nombre
+You can use {game}, {window}, {date}, {time} and {number}.	Puedes usar {game}, {window}, {date}, {time} y {number}.
+What is saved	Qué se guarda
+As you see it	Como la ves
+The game’s own picture|saved	La original del juego
+This app	Esta aplicación
+Language	Idioma
+Dark	Oscuros
+Light	Claros
+Like the desktop	Como el escritorio
+Start with the computer	Abrir con el equipo
+Stay in the panel when this window is closed	Seguir en el panel al cerrar esta ventana
+Stay beside the clock when this window is closed	Seguir junto al reloj al cerrar esta ventana
+Update by itself	Actualizarse por sí mismo
+Updated to the version of {}.	Actualizado a la versión del {}.
+There is a new version, but Shiomi can’t change its own folder. Put the folder somewhere else, or download it again.	Hay una versión nueva, pero Shiomi no puede cambiar su propia carpeta. Pon la carpeta en otro sitio o descárgalo de nuevo.
+This desktop does not show small icons now, so Shiomi ends when you close its window. On GNOME the extension “AppIndicator” shows them.	Este escritorio no muestra ahora iconos pequeños, así que Shiomi termina al cerrar su ventana. En GNOME los muestra la extensión «AppIndicator».
+All options in one file	Todas las opciones en un archivo
+Games, filters and settings	Juegos, filtros y ajustes
+Load	Cargar
+Open the folder	Abrir la carpeta
+Load all options?	¿Cargar todas las opciones?
+Your games, filters and settings are replaced by those in the file.	Tus juegos, filtros y ajustes se sustituyen por los del archivo.
+Choose the file	Elegir el archivo
+Load these options	Cargar estas opciones
+All options come from this file now.	Todas las opciones vienen ahora de este archivo.
+Help	Ayuda
+Measure all filters	Medir todos los filtros
+Shows how fast each filter is on this computer.	Muestra lo rápido que es cada filtro en este equipo.
+Measure	Medir
+Measuring…	Midiendo…
+Time for one picture of 1280×720	Tiempo por imagen de 1280×720
+Films with 60 pictures a second need less than 12 ms.	Los videos de 60 imágenes por segundo necesitan menos de 12 ms.
+Close	Cerrar
+Something does not work	Algo no funciona
+The report has no names of your games in it.	El informe no contiene nombres de tus juegos.
+Show the log file	Mostrar el registro
+Copy a report	Copiar un informe
+The report is in the clipboard. You can paste it anywhere.	El informe está en el portapapeles. Puedes pegarlo donde quieras.
+Version {}, GPL-3.0	Versión {}, GPL-3.0
+Licences	Licencias
+CuNNy: GPL-3.0-or-later. ArtCNN, Smithay and FSR 1 by AMD: MIT. GPUI: Apache-2.0. The letters, Sora: OFL-1.1. Lanczos and the small steps are our own. Shiomi itself: GPL-3.0-only.	CuNNy: GPL-3.0-or-later. ArtCNN, Smithay y FSR 1 de AMD: MIT. GPUI: Apache-2.0. La letra, Sora: OFL-1.1. Lanczos y los pasos pequeños son nuestros. Shiomi: GPL-3.0-only.
+CuNNy: GPL-3.0-or-later. ArtCNN and FSR 1 by AMD: MIT. GPUI: Apache-2.0. The letters, Sora: OFL-1.1. Lanczos and the small steps are our own. Shiomi itself: GPL-3.0-only.	CuNNy: GPL-3.0-or-later. ArtCNN y FSR 1 de AMD: MIT. GPUI: Apache-2.0. La letra, Sora: OFL-1.1. Lanczos y los pasos pequeños son nuestros. Shiomi: GPL-3.0-only.
+# The icon in the panel
+Open Shiomi	Abrir Shiomi
+End Shiomi	Cerrar Shiomi
+# What happened
+{} starts …	{} se abre…
+Picture saved: {}	Imagen guardada: {}
+Saved: {}	Guardado: {}
+Shiomi's picture went away	La imagen de Shiomi se cerró
+This window can't be made big	Esta ventana no se puede agrandar
+Shiomi can enlarge games from Windows and other programs of the X server. Click on the game first.	Shiomi puede agrandar juegos de Windows y otros programas del servidor X. Primero haz clic en el juego.
+Click on the game first. The desktop and the windows of Windows itself stay as they are.	Primero haz clic en el juego. El escritorio y las ventanas del propio Windows se quedan como están.
+Shiomi does not know yet how this game starts. Write it below, or start the game as always.	Shiomi todavía no sabe cómo se abre este juego. Escríbelo abajo o abre el juego como siempre.
+The start command ended with a fault. Look at it below, in “Start”.	El comando de inicio terminó con un error. Míralo abajo, en «Inicio».
+The engine does not work here: {}	El motor no funciona aquí: {}
+The game could not be started: {}	No se pudo abrir el juego: {}
+The game could not be made big	No se pudo agrandar el juego
+The game could not be made big: {}	No se pudo agrandar el juego: {}
+The engine stopped by itself.	El motor se detuvo solo.
+The engine ended: {}	El motor terminó: {}
+The picture could not be saved: {}	No se pudo guardar la imagen: {}
+No window for choosing files: {}	No hay ventana para elegir archivos: {}
+It could not be saved: {}	No se pudo guardar: {}
+This file could not be read: {}	No se pudo leer este archivo: {}
+The filters could not be measured: {}	No se pudieron medir los filtros: {}
+The folder can't be opened: {}	No se puede abrir la carpeta: {}
+That did not work: {}	Eso no funcionó: {}
+The file with your options was damaged, so Shiomi started with new ones. The old file is kept.	El archivo con tus opciones estaba dañado, así que Shiomi empezó con unas nuevas. El archivo viejo se conserva.
+The options could not be saved.	No se pudieron guardar las opciones.
+# Reasons that come from the engine or the system
+there is no start command yet	todavía no hay comando de inicio
+there are too many pictures with this name	hay demasiadas imágenes con este nombre
+the file is damaged	el archivo está dañado
+the file is too big	el archivo es demasiado grande
+the shell could not be started	no se pudo abrir la terminal del sistema
+this is no filter of Shiomi	esto no es un filtro de Shiomi
+the desktop is not KDE	el escritorio no es KDE
+KWin does not say its version	KWin no dice su versión
+KWin took no script	KWin no aceptó el guion
+this desktop has no Wayland	este escritorio no usa Wayland
+the desktop does not answer	el escritorio no responde
+this desktop has no X server for games	este escritorio no tiene servidor X para juegos
+here the mouse cannot reach a game made for Linux that is open already, but on a small screen of its own it can	aquí el ratón no puede llegar a un juego hecho para Linux que ya está abierto, pero en una pequeña pantalla propia sí
+this desktop lets no picture lie over other windows (wlr-layer-shell)	este escritorio no deja poner una imagen sobre otras ventanas (wlr-layer-shell)
+the graphics card is too old, it needs OpenGL ES 3.1	la tarjeta gráfica es demasiado antigua, hace falta OpenGL ES 3.1
+the graphics card is too old, it needs Direct3D 11	la tarjeta gráfica es demasiado antigua, hace falta Direct3D 11
+this Windows is too old	este Windows es demasiado antiguo
+This needs Windows 10 of May 2020 (version 2004) or a newer one.	Hace falta Windows 10 de mayo de 2020 (versión 2004) o uno más nuevo.
+This game runs as administrator, and Windows lets nobody else reach it. Start it as an ordinary program, or start this one as administrator too.	Este juego se ejecuta como administrador, y Windows no deja que nadie más lo toque. Ábrelo como programa normal, o abre también este como administrador.
+no graphics card was found	no se encontró ninguna tarjeta gráfica
+the program Xwayland is needed and could not be started	hace falta el programa Xwayland y no se pudo abrir
+the game's screen	la pantalla del juego
+the game's window is gone	la ventana del juego ya no existe
+the game has no window	el juego no tiene ventana
+the game has no picture yet	el juego todavía no tiene imagen
+the engine did not get ready	el motor no llegó a estar listo
+the engine does not answer	el motor no responde
+the engine sent no picture	el motor no envió ninguna imagen
+This game fills the screen by itself, so nothing is left to enlarge. If its own options have a window, choose that first.	Este juego llena la pantalla por sí solo, así que no queda nada que ampliar. Si en sus propias opciones hay un modo ventana, elígelo primero.
+The game itself is in full screen. Choose the window in its own options first.	El propio juego está en pantalla completa. Elige primero la ventana en sus opciones.
+Shiomi could not start: {}	Shiomi no se pudo abrir: {}
+the file {} is missing. Install Shiomi again, or unpack the whole folder and start it from there.	falta el archivo {}. Vuelve a instalar Shiomi, o extrae toda la carpeta y ábrelo desde ahí.

@@ -1,0 +1,60 @@
+# Builds the package from the project folder this file lies in:   cd packaging/arch && makepkg -si
+pkgname=shiomi
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Makes the games that you play bigger and sharper, as Magpie does on Windows"
+arch=(x86_64)
+license=(GPL-3.0-only)
+depends=(
+  # What the window and the picture over a game need. Shiomi's own window uses Vulkan, the filters use OpenGL ES.
+  glibc libgcc libglvnd libxkbcommon libxkbcommon-x11 libxcb libx11 wayland vulkan-icd-loader vulkan-driver opengl-driver
+  # The small screen for games that Shiomi starts itself, and the letters of small title bars.
+  xorg-xwayland fontconfig
+  # busctl talks to KDE.
+  systemd
+  # Opening a folder, and the person's own folder for pictures.
+  xdg-utils xdg-user-dirs
+)
+optdepends=(
+  "kwin: the big picture stays while another program is in front (Plasma 6.5 or newer)"
+  "fcitx5: typing Japanese in games on a small screen of their own"
+)
+makedepends=(rustup clang lld python)
+# Link-time options of the system don't fit to the linker that Rust uses here.
+options=(!strip !debug !lto)
+
+_project=$(realpath "${startdir:-.}/../..")
+
+build() {
+  cd "$_project"
+  # A package must run on other processors too, whatever this system builds for itself.
+  unset RUSTFLAGS CARGO_ENCODED_RUSTFLAGS CARGO_BUILD_TARGET
+  export CFLAGS=${CFLAGS//-march=native/-march=x86-64} CXXFLAGS=${CXXFLAGS//-march=native/-march=x86-64}
+  # Messages about faults name the source files. Nobody needs to know in whose folder they were. The last rule that fits counts.
+  local flags=(-Clink-arg=-fuse-ld=lld)
+  flags+=("--remap-path-prefix=$HOME=~" "--remap-path-prefix=${CARGO_HOME:-$HOME/.cargo}=cargo")
+  flags+=("--remap-path-prefix=$_project=shiomi" "--remap-path-prefix=${CARGO_TARGET_DIR:-$_project/target}=target")
+  export CARGO_ENCODED_RUSTFLAGS=$(IFS=$'\x1f'; echo "${flags[*]}")
+  cargo build --release --locked -p shiomi -p shiocore-screen
+  python3 -I packaging/licences.py > "$srcdir/THIRD-PARTY.txt"
+}
+
+package() {
+  cd "$_project"
+  local built=${CARGO_TARGET_DIR:-target}/release
+  local id=io.github.shiorin.Shiomi
+  local icons=$pkgdir/usr/share/icons/hicolor
+  if grep -qF "$HOME" "$built/shiomi" "$built/shiocore-screen"; then
+    echo "The name of your home folder stands in the programs." >&2
+    return 1
+  fi
+  # The app looks for ShioCore's program beside itself.
+  install -Dm755 -t "$pkgdir/usr/bin" "$built/shiomi" "$built/shiocore-screen"
+  install -Dm644 -t "$pkgdir/usr/share/applications" "crates/shiomi/desktop/$id.desktop"
+  install -Dm644 -t "$icons/scalable/apps" "crates/shiomi/icons/$id.svg" "crates/shiomi/icons/$id-tray.svg"
+  for size in 16 22 24 32 48 64 128 256; do
+    install -Dm644 "crates/shiomi/icons/linux/$size.png" "$icons/${size}x$size/apps/$id.png"
+  done
+  install -Dm644 "crates/shiomi/icons/linux/128.png" "$pkgdir/usr/share/pixmaps/$id.png"
+  install -Dm644 -t "$pkgdir/usr/share/licenses/shiomi" LICENSE "$srcdir/THIRD-PARTY.txt" crates/look/fonts/OFL.txt
+}

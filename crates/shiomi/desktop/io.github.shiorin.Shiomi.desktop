@@ -1,0 +1,20 @@
+[Desktop Entry]
+Type=Application
+Name=Shiomi
+GenericName=Upscaler for games
+GenericName[es]=Ampliador de juegos
+Comment=Makes the games that you play bigger and sharper
+Comment[es]=Hace más grandes y nítidos los juegos que juegas
+Exec=shiomi
+Icon=io.github.shiorin.Shiomi
+Categories=Game;
+Keywords=upscaler;magpie;filter;sharp;fullscreen;
+StartupWMClass=io.github.shiorin.Shiomi
+StartupNotify=true
+Terminal=false
+Actions=Big;
+
+[Desktop Action Big]
+Name=Make the game in front big
+Name[es]=Ampliar el juego que está delante
+Exec=shiomi --big

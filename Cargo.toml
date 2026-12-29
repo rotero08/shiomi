@@ -1,0 +1,75 @@
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["vendor"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[workspace.dependencies]
+shiocore = { path = "crates/shiocore" }
+shiocore-filters = { path = "crates/filters" }
+shiocore-engine = { path = "crates/engine" }
+shiomi-look = { path = "crates/look" }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# The kind of socket that Linux has always had, for Windows. Until Rust has it there too.
+uds_windows = "1.2"
+# Everything that is asked from Windows itself. The same version as in GPUI, so that it is there only once.
+windows = "0.62"
+# Puts the icons into the programs for Windows. GPUI needs it too.
+embed-resource = "3"
+# Speaks to the graphics card on Linux.
+glow = "0.18"
+# The game's own small screen. Its releases can break things, so the version is fixed and raised on purpose.
+smithay = { version = "=0.7.1", default-features = false, features = ["renderer_gl", "wayland_frontend", "xwayland", "backend_drm", "use_system_lib"] }
+# Our window on the desktop.
+smithay-client-toolkit = { version = "=0.21.1", features = ["system"] }
+wayland-egl = "0.32"
+wayland-sys = { version = "0.31", features = ["client"] }
+wayland-protocols = { version = "0.32", features = ["client", "staging", "unstable"] }
+# The windows of a game that already runs on the desktop. The same version as in Smithay.
+x11rb = { version = "0.13", features = ["composite", "damage", "dri3", "present", "randr", "record", "res", "screensaver", "shape", "shm", "xf86vidmode", "xfixes", "xinput", "xtest"] }
+# The desktop's own arrow, for desktops without Wayland. The toolkit for our window needs it too.
+xcursor = "0.3"
+# Opens the library that graphics drivers want for such desktops, only when it is needed. Smithay needs it too.
+libloading = "0.8"
+# The letters in the title bars of small boxes.
+ab_glyph = "0.2"
+memmap2 = "0.9"
+libc = "0.2"
+# For the app Shiomi: the window toolkit in the same version as in Shiorin. It can break things, so it is raised on purpose.
+gpui = { version = "=0.3.0", default-features = false, features = ["wayland", "x11"] }
+gpui_platform = { version = "=0.3.0", default-features = false, features = ["wayland", "x11"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+log = { version = "0.4", features = ["std"] }
+# The toolkit names the desktop's screens only this way.
+uuid = { version = "1", features = ["v5"] }
+zbus = { version = "5", default-features = false, features = ["async-io", "blocking-api"] }
+
+[patch.crates-io]
+smithay = { path = "vendor/smithay" }
+
+[profile.dev]
+debug = "line-tables-only"
+opt-level = 1
+
+# It calculates with whole pictures, which would take seconds otherwise.
+[profile.dev.package.shiocore]
+opt-level = 3
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = 0
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 8
+strip = "symbols"
+# A fault while drawing is caught, so that the game goes on.
+panic = "unwind"

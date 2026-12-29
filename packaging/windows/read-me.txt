@@ -1,0 +1,108 @@
+Shiomi makes the games that you play bigger and sharper, in full screen or in a window.
+(Español: más abajo.)
+
+
+HOW TO START
+
+1. Open Shiomi: press the Windows key and type "Shiomi".
+   (You have a zip and not the installer? Unpack the whole folder and start shiomi.exe. Both programs stay together.)
+2. The first time, look around in its window. Later it waits beside the clock.
+3. Start your game as a window, not in the game's own full screen.
+4. Click on the game and press Win + Shift + U. The same keys switch it off again.
+
+   Win + Shift + F   full screen or window
+   Win + Shift + B   the bar with the settings
+   Win + Shift + I   saves a picture of the game
+
+More settings, and a list of your games, are in Shiomi's window.
+
+
+IF WINDOWS SAYS "WINDOWS PROTECTED YOUR PC"
+
+Windows warns about every program that it does not know yet. This one is new and has no paid signature.
+If you got this file from our own page, choose "More info" and then "Run anyway".
+On some new computers "Smart App Control" is on (Windows' settings, Privacy & security). Then Windows does not start new
+programs like this one at all.
+
+
+NEW VERSIONS
+
+Shiomi looks once a day for a new version on its website, fetches it quietly, and uses it from the next start on. It sends
+nothing about you. You can switch that off in the settings: "Update by itself". It uses the internet for nothing else.
+
+
+WHAT IT NEEDS
+
+Windows 11, or Windows 10 of May 2020 (version 2004) or newer. A graphics card with DirectX 11.
+
+
+IF AN OLD GAME DOES NOT START, ALSO WITHOUT SHIOMI
+
+Many old visual novels need Microsoft's "DirectX End-User Runtimes (June 2010)", and Japanese as the language for programs
+that do not know Unicode (Windows' settings, "Administrative language settings").
+
+
+TO REMOVE IT
+
+Windows' settings, "Apps", "Shiomi", "Uninstall". It asks if your settings shall go too.
+If you unpacked a zip: close Shiomi beside the clock and delete the folder. Your settings stand in %APPDATA%\Shiomi and %LOCALAPPDATA%\Shiomi.
+
+
+Shiomi is free software under the GPL, version 3. Its source code stands where you got this file. The work of others in it
+stands in licences\THIRD-PARTY.txt.
+
+
+--------------------------------------------------------------------------------
+
+
+Shiomi hace más grandes y más nítidos los juegos, en pantalla completa o en una ventana.
+
+
+CÓMO EMPEZAR
+
+1. Abre Shiomi: pulsa la tecla de Windows y escribe "Shiomi".
+   (¿Tienes un zip y no el instalador? Extrae toda la carpeta y abre shiomi.exe. Los dos programas se quedan juntos.)
+2. La primera vez, echa un vistazo a su ventana. Después espera junto al reloj.
+3. Abre el juego en una ventana, no en la pantalla completa del propio juego.
+4. Haz clic en el juego y pulsa Win + Mayús + U. Las mismas teclas lo apagan.
+
+   Win + Mayús + F   pantalla completa o ventana
+   Win + Mayús + B   la barra con los ajustes
+   Win + Mayús + I   guarda una imagen del juego
+
+En la ventana de Shiomi hay más ajustes y la lista de tus juegos.
+
+
+SI WINDOWS DICE "WINDOWS PROTEGIÓ SU PC"
+
+Windows avisa de todos los programas que aún no conoce. Este es nuevo y no tiene una firma de pago.
+Si has descargado este archivo de nuestra página, elige "Más información" y después "Ejecutar de todas formas".
+En algunos ordenadores nuevos está activado "Control inteligente de aplicaciones" (configuración de Windows, Privacidad y
+seguridad). Entonces Windows no abre programas nuevos como este.
+
+
+VERSIONES NUEVAS
+
+Shiomi busca una vez al día una versión nueva en su página, la descarga sin molestar y la usa desde el siguiente inicio. No
+envía nada sobre ti. Puedes apagarlo en los ajustes: "Actualizarse por sí mismo". No usa internet para nada más.
+
+
+QUÉ NECESITA
+
+Windows 11, o Windows 10 de mayo de 2020 (versión 2004) o más nuevo. Una tarjeta gráfica con DirectX 11.
+
+
+SI UN JUEGO ANTIGUO NO SE ABRE, TAMPOCO SIN SHIOMI
+
+Muchas novelas visuales antiguas necesitan "DirectX End-User Runtimes (June 2010)" de Microsoft, y el japonés como idioma
+para los programas que no usan Unicode (configuración de Windows, "Configuración administrativa de idioma").
+
+
+PARA QUITARLO
+
+Configuración de Windows, "Aplicaciones", "Shiomi", "Desinstalar". Te pregunta si quieres borrar también tus ajustes.
+Si extrajiste un zip: cierra Shiomi junto al reloj y borra la carpeta. Tus ajustes están en %APPDATA%\Shiomi y %LOCALAPPDATA%\Shiomi.
+
+
+Shiomi es software libre con la licencia GPL, versión 3. Su código fuente está donde has descargado este archivo. El trabajo
+de otros que contiene está en licences\THIRD-PARTY.txt.

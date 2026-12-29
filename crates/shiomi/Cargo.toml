@@ -1,0 +1,57 @@
+[package]
+name = "shiomi"
+description = "Makes the games that you play bigger and sharper"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+shiocore.workspace = true
+shiomi-look.workspace = true
+gpui.workspace = true
+gpui_platform.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+log.workspace = true
+image.workspace = true
+uuid.workspace = true
+async-channel = "2"
+raw-window-handle = "0.6"
+
+[target.'cfg(unix)'.dependencies]
+async-signal = "0.2"
+futures-lite = "2"
+zbus.workspace = true
+ksni = { version = "0.3", default-features = false, features = ["async-io", "blocking"] }
+# Which way our windows take on this desktop, and what we ask of its X server.
+wayland-client = "0.31"
+x11rb.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# Unpacks new versions. The pictures need it anyway.
+flate2 = "1"
+uds_windows.workspace = true
+windows = { workspace = true, features = [
+    "Wdk_System_Threading",
+    "Win32_Globalization",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dwm",
+    "Win32_Graphics_Gdi",
+    "Win32_Networking_WinHttp",
+    "Win32_Security_Cryptography",
+    "Win32_System_Com",
+    "Win32_System_Console",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_SystemInformation",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
+
+[build-dependencies]
+embed-resource.workspace = true
