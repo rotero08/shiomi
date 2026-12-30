@@ -337,7 +337,16 @@ impl OptionsView {
         let start = choices("start", &starts, &options.start, cx, move |start, _, cx| {
             set(of, cx, |options| options.start = start)
         });
-        let mut all = vec![line(wide, "When the game starts", "", start, cx).into_any_element()];
+        let mut all = vec![
+            line(
+                wide,
+                "When it starts outside of Shiomi",
+                "Started here, it opens in the size that you chose.",
+                start,
+                cx,
+            )
+            .into_any_element(),
+        ];
         if let Of::Game(_) = of {
             let command = text_box(&self.command, cx).h(px(36.)).w(px(420.)).max_w_full();
             all.push(
@@ -417,7 +426,7 @@ fn summary(id: &str, options: &Options) -> String {
         }
         _ => vec![
             t(match options.start {
-                Start::Normal => "stays normal",
+                Start::Normal => "stays normal outside of Shiomi",
                 Start::Full => "big at once",
                 Start::Window => "bigger window at once",
             })
@@ -499,7 +508,7 @@ mod tests {
         assert_eq!(summary("bar", &options), "At the edge");
         options.bar_window = Bar::Never;
         assert_eq!(summary("bar", &options), "At the edge in full screen, never in a window");
-        assert_eq!(summary("start", &options), "Stays normal");
+        assert_eq!(summary("start", &options), "Stays normal outside of Shiomi");
         assert_eq!(summary("mouse", &options), "As on the desktop · never hides");
         options.wish.mouse = Mouse::View;
         assert_eq!(summary("mouse", &options), "Mouse for 3D · as on the desktop · never hides");

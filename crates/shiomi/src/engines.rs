@@ -5,7 +5,7 @@ use std::{
     path::PathBuf,
     sync::{Arc, mpsc::Receiver},
     thread,
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use anyhow::{Context as _, Result};
@@ -18,7 +18,7 @@ use shiomi_look::{known, t, tf};
 
 use crate::{
     bar,
-    kept::{Bar, Fits, Game, OwnScreen, Start},
+    kept::{Bar, Fits, Game, Options, OwnScreen, Start},
     keys,
     paths::Which,
     pictures,
@@ -41,6 +41,8 @@ const CHANGED: Duration = Duration::from_millis(1200);
 const FOUND: Duration = Duration::from_millis(2500);
 /// This file beside an engine holds the number of its game, so that a new Shiomi finds out what it is for.
 const WHOSE: &str = "game";
+/// A game that was started here gets this long to show its window. Some of them have a little program in front.
+const COMES: Duration = Duration::from_secs(600);
 /// Smaller windows at the start are no games yet, but messages and little menus.
 const SMALLEST: (i32, i32) = (320, 240);
 
@@ -86,6 +88,8 @@ pub struct Engines {
     pub monitors: Vec<Monitor>,
     /// Games whose start was already seen, so that they are made big by themselves only once.
     seen: HashSet<(String, u32)>,
+    /// Games that were started with our own button, and when. Their first window gets big as the person has chosen.
+    begun: HashMap<u64, Instant>,
     /// Seconds until the window in front gets big.
     pub count: Option<u8>,
     number: u32,
@@ -113,6 +117,10 @@ impl Engines {
     #[cfg(windows)]
     pub fn any_game(&self) -> bool {
         !self.starting.is_empty() || !self.runs.is_empty()
+    }
+    /// Was it started with our button, and is not big yet?
+    fn was_begun(&self, game: u64) -> bool {
+        self.begun.get(&game).is_some_and(|since| since.elapsed() < COMES)
     }
     /// The engine whose picture is in front.
     pub fn at_work(&self) -> Option<&Run> {
@@ -228,10 +236,11 @@ fn front_changed(window: Option<OpenWindow>, cx: &mut App) {
         wanted(cx);
     }
     let Some(window) = window else { return };
-    let start = cx.store().kept.find(&window).map_or(Start::Normal, |game| game.options.start);
+    let game = cx.store().kept.find(&window).map(|game| (game.id, game.options.clone()));
     let mark = (window.class.clone(), window.process.unwrap_or(window.window));
     let new = entity(cx).update(cx, |engines, _| engines.seen.insert(mark));
-    if new && start != Start::Normal && window.w >= SMALLEST.0 && window.h >= SMALLEST.1 {
+    let Some((id, options)) = game.filter(|_| window.w >= SMALLEST.0 && window.h >= SMALLEST.1) else { return };
+    if let Some(full) = full_at_start(&options, get(cx).was_begun(id), new) {
         cx.spawn(async move |cx| {
             cx.background_executor().timer(SETTLED).await;
             cx.update(|cx| {
@@ -239,11 +248,21 @@ fn front_changed(window: Option<OpenWindow>, cx: &mut App) {
                 if let Some(front) = front
                     && run_of(&front, cx).is_none()
                 {
-                    make_big(front, Some(start == Start::Full), cx);
+                    make_big(front, Some(full), cx);
                 }
             });
         })
         .detach();
+    }
+}
+
+/// Does a game that just came get big by itself, and in full screen? Who starts it here has "Window" or "Full screen"
+/// right beside the button, so that counts. `new`: we have not seen this start before.
+fn full_at_start(options: &Options, by_us: bool, new: bool) -> Option<bool> {
+    match options.start {
+        _ if by_us => Some(options.wish.full_screen),
+        Start::Normal => None,
+        start => new.then_some(start == Start::Full),
     }
 }
 
@@ -623,6 +642,7 @@ pub fn play(id: u64, cx: &mut App) {
         return start_inside(&game, Inside::Start(Box::new(game.clone())), cx);
     }
     tell(cx, tf("{} starts …", &[&game.name]));
+    entity(cx).update(cx, |engines, _| engines.begun.insert(id, Instant::now()));
     let begun = launch::start(&game.command, game.folder.as_deref(), &BTreeMap::new());
     keep(cx, |kept| {
         if let Some(game) = kept.game_mut(id) {
@@ -691,9 +711,11 @@ enum Inside {
 
 /// A game gets a small screen of its own.
 fn start_inside(game: &Game, inside: Inside, cx: &mut App) {
-    let on = game.options.start != Start::Normal;
-    let mut wish = wish_of(game.id, on, cx);
-    wish.full_screen = if on { game.options.start == Start::Full } else { wish.full_screen };
+    // Steam also asks us about games that were not started here.
+    let by_us = matches!(inside, Inside::Start(_)) || get(cx).was_begun(game.id);
+    let full = full_at_start(&game.options, by_us, true);
+    let mut wish = wish_of(game.id, full.is_some(), cx);
+    wish.full_screen = full.unwrap_or(wish.full_screen);
     let options = shiocore::Options {
         class: if game.class.is_empty() { crate::ID.to_owned() } else { game.class.clone() },
         wish,
@@ -733,6 +755,7 @@ fn start(id: u64, mut options: shiocore::Options, inside: Option<Inside>, cx: &m
     let own_screen = inside.is_some();
     let run = cx.store().paths.run.clone();
     let folder = entity(cx).update(cx, |engines, _| {
+        engines.begun.remove(&id);
         // It is on its way already. The key was pressed twice.
         let Entry::Vacant(starting) = engines.starting.entry(id) else { return None };
         engines.number += 1;
@@ -1123,6 +1146,25 @@ mod tests {
         assert_eq!(why(&View::default(), true), None);
         // Old games can take the whole screen for themselves.
         assert_eq!(why(&View { held: true, ..View::default() }, true), Some(Why::Covers));
+    }
+
+    #[test]
+    fn a_game_that_is_started_here_opens_as_chosen() {
+        let options =
+            |start, full_screen| Options { start, wish: Wish { full_screen, ..Wish::default() }, ..Options::default() };
+        for start in [Start::Normal, Start::Full, Start::Window] {
+            assert_eq!(full_at_start(&options(start, true), true, true), Some(true));
+            assert_eq!(
+                full_at_start(&options(start, false), true, false),
+                Some(false),
+                "also with a little window before"
+            );
+        }
+        // Started somewhere else, only its own option counts.
+        assert_eq!(full_at_start(&options(Start::Normal, true), false, true), None);
+        assert_eq!(full_at_start(&options(Start::Full, false), false, true), Some(true));
+        assert_eq!(full_at_start(&options(Start::Window, true), false, true), Some(false));
+        assert_eq!(full_at_start(&options(Start::Full, false), false, false), None, "only once");
     }
 
     #[test]

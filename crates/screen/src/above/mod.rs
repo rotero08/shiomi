@@ -85,6 +85,8 @@ const PATIENCE: Duration = Duration::from_secs(5);
 const DESERTED: Duration = Duration::from_secs(10);
 /// The keyboard is nowhere for a moment when a box opens or closes. Only after this time another program is in front.
 const AWAY: Duration = Duration::from_millis(80);
+/// While our picture waits for a button to be let go, we look so often.
+const PRESSED: Duration = Duration::from_millis(10);
 /// The bar of our own window among those of the boxes. No window has this number.
 const OWN_BAR: u32 = 0;
 
@@ -911,6 +913,11 @@ impl Above {
         }
         self.hand.leaves = None;
         if self.desk.shown.is_none() {
+            // The click that brings the game to the front ends first, where it began.
+            if self.is_pressed_elsewhere() {
+                self.after(PRESSED, |above| above.core.changed = true);
+                return self.find_no_way();
+            }
             self.look_for_first_hold();
         }
         self.listen_for_pictures();

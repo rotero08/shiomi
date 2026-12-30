@@ -517,7 +517,9 @@ impl X {
         self.listened.retain(|id| known.contains(id));
         for id in known {
             if self.listened.insert(*id) {
-                let news = ChangeWindowAttributesAux::new().event_mask(EventMask::PROPERTY_CHANGE);
+                // Only without Wayland the keys tell us that another program wants the mouse, see `mice.rs`.
+                let keys = if self.kind == Kind::Alone { EventMask::FOCUS_CHANGE } else { EventMask::NO_EVENT };
+                let news = ChangeWindowAttributesAux::new().event_mask(EventMask::PROPERTY_CHANGE | keys);
                 self.conn.change_window_attributes(*id, &news)?;
             }
         }
@@ -1032,6 +1034,14 @@ impl X {
         let (events, how) = (EventMask::NO_EVENT, GrabMode::ASYNC);
         let answer = self.conn.grab_pointer(false, self.root, events, how, how, NONE, NONE, CURRENT_TIME)?;
         self.conn.ungrab_pointer(CURRENT_TIME)?;
+        Ok(answer.reply()?.status == GrabStatus::ALREADY_GRABBED)
+    }
+
+    /// The same for the whole keyboard.
+    pub fn are_keys_held(&self) -> Result<bool> {
+        let how = GrabMode::ASYNC;
+        let answer = self.conn.grab_keyboard(false, self.root, CURRENT_TIME, how, how)?;
+        self.conn.ungrab_keyboard(CURRENT_TIME)?;
         Ok(answer.reply()?.status == GrabStatus::ALREADY_GRABBED)
     }
 

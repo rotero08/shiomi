@@ -1,0 +1,16 @@
+name: A question
+description: You are not sure how something works.
+labels: [question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: English or Spanish, both are fine. / En inglés o en español, como prefieras.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      placeholder: Linux Mint 22 with Cinnamon, or Windows 11

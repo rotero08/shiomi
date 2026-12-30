@@ -103,13 +103,14 @@ impl GamePage {
             column().child(div().text_size(pt(19.)).font(font.clone()).child(number)).child(quiet(t(name), cx))
         });
         let numbers = row().gap(px(36.)).children(numbers.collect::<Vec<_>>());
+        let narrow = is_narrow(window);
         let main = match (running, on) {
             (false, _) => t("Start the game"),
             (true, true) => t("Back to normal"),
             (true, false) => t("Make it big"),
         };
         let main = main_button("main", None, main, cx)
-            .min_w(px(190.))
+            .min_w(if narrow { px(160.) } else { px(190.) })
             .on_click(move |_, _, cx| if running { engines::toggle_game(id, cx) } else { engines::play(id, cx) });
         let sizes = [(false, "Window"), (true, "Full screen")];
         let size = choices("full", &sizes, &game.options.wish.full_screen, cx, move |full, _, cx| {
@@ -122,11 +123,13 @@ impl GamePage {
                 menu::open(place.get(), items, window, cx)
             },
         );
-        let art = if is_narrow(window) { px(200.) } else { px(300.) };
+        let art = if narrow { px(200.) } else { px(300.) };
+        // If there is no room for all of them beside each other, the last two go to the next line together.
+        let beside = row().gap(px(10.)).child(size.h(px(44.))).child(more);
         row()
             .relative()
             .items_end()
-            .gap(px(34.))
+            .gap(if narrow { px(22.) } else { px(34.) })
             .pt(px(78.))
             .mb(px(22.))
             .child(div().w(art).flex_none().shadow_lg().rounded(paint.radius).child(shot(game, true, cx)))
@@ -137,7 +140,7 @@ impl GamePage {
                     .gap(px(16.))
                     .child(column().child(title(game.name.clone()).truncate()).child(quiet(state, cx)))
                     .child(numbers)
-                    .child(row().flex_wrap().gap(px(10.)).child(main).child(size.h(px(44.))).child(more)),
+                    .child(row().flex_wrap().gap(px(10.)).child(main).child(beside)),
             )
     }
 

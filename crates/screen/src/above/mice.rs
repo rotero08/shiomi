@@ -12,7 +12,11 @@ use shiocore::Rect;
 use smithay_client_toolkit::seat::pointer::{AxisScroll, BTN_LEFT, BTN_MIDDLE, BTN_RIGHT};
 use x11rb::{
     NONE,
-    protocol::{Event as XEvent, present::CompleteKind, xproto::NotifyDetail},
+    protocol::{
+        Event as XEvent,
+        present::CompleteKind,
+        xproto::{NotifyDetail, NotifyMode},
+    },
 };
 
 use super::{
@@ -33,6 +37,10 @@ const TAKES_OVER: Duration = Duration::from_millis(120);
 const CROSSES: Duration = Duration::from_millis(3);
 /// Another program holds the mouse, for example because its menu is open. After this time we try it again.
 const HELD: Duration = Duration::from_millis(50);
+/// A key that works everywhere also takes the whole keyboard, but only for a moment. After this time it is a tool or a menu.
+const KEYS_TAKEN: Duration = Duration::from_millis(40);
+/// While we have lent the mice, we look so often whether they are still needed, if nobody says so.
+const LENT: Duration = Duration::from_secs(1);
 /// So often our picture comes back to the top in this time. If the desktop always puts another window there, it wins.
 const RAISES: (u32, Duration) = (8, Duration::from_secs(1));
 
@@ -61,6 +69,10 @@ pub struct Mice {
     raised: Option<(Instant, u32)>,
     /// Another program is in front, and our picture was put below it.
     low: bool,
+    /// Another program took the whole keyboard, although the game is in front.
+    keys_taken: Option<Instant>,
+    /// It has the mice too. See `Above::lend_mice`.
+    lent: bool,
 }
 
 impl Mice {
@@ -124,7 +136,7 @@ impl Above {
                 if event.kind == CompleteKind::NOTIFY_MSC {
                     self.next_is_wanted();
                     if std::mem::take(&mut self.mice.new) {
-                        self.look_for_player();
+                        self.look_when_let_go();
                     }
                 } else {
                     self.core.draw.seen(Duration::from_micros(event.ust));
@@ -156,6 +168,11 @@ impl Above {
                 self.button_without_hold(event.detail.into(), false, event.time);
             }
             XEvent::LeaveNotify(event) if event.detail == NotifyDetail::INFERIOR => self.mouse_moves_somewhere(),
+            XEvent::FocusOut(event) if event.mode == NotifyMode::GRAB => {
+                self.mice.keys_taken = Some(Instant::now());
+                self.after(KEYS_TAKEN, Self::lend_mice);
+            }
+            XEvent::FocusIn(event) if event.mode == NotifyMode::UNGRAB => self.keys_are_back(),
             XEvent::XinputRawMotion(_) => {
                 self.mouse_moves_somewhere();
                 self.moved_aside();
@@ -263,7 +280,7 @@ impl Above {
     }
     /// Is the player's pointer over our picture?
     pub fn look_for_player(&mut self) {
-        if self.x.holds_pointer().is_some() || self.desk.shown.is_none() {
+        if self.x.holds_pointer().is_some() || self.desk.shown.is_none() || self.mice.lent {
             return;
         }
         let Ok(((x, y), over)) = self.x.pointer() else { return };
@@ -274,6 +291,22 @@ impl Above {
         self.mice.at = (f64::from(x) + 0.5, f64::from(y) + 0.5);
         let time = self.time();
         self.tell_place(time);
+    }
+
+    /// The player holds a button that somebody else heard: the title bar of the desktop, or the game itself. If we took the
+    /// mice now, nobody there would hear that it is let go. The desktop would drag the window on, and the game would
+    /// believe in a held button.
+    pub fn is_pressed_elsewhere(&self) -> bool {
+        let ours = self.x.holds_pointer().is_some() || !self.hand.is_free();
+        self.desk.is_window() && !ours && self.x.is_button_held().unwrap_or(false)
+    }
+    /// Our picture came while the mouse stood still. A button that is held right then was not meant for it.
+    fn look_when_let_go(&mut self) {
+        if self.is_pressed_elsewhere() {
+            self.after(LOOKS, Self::look_when_let_go);
+        } else {
+            self.look_for_player();
+        }
     }
 
     pub fn is_in_hole(&self) -> bool {
@@ -378,6 +411,39 @@ impl Above {
         // Otherwise the mouse itself tells it.
         if self.x.holds_pointer().is_none() {
             self.button_was(button, down, time);
+        }
+    }
+
+    // ---- lending the mice ----
+
+    /// A screenshot tool or a menu takes the keyboard and the pointer of the X server. But as long as we hold the mice, that
+    /// pointer stands where the game has it, and not where the player sees one. So the tool would draw its box somewhere
+    /// else. A game takes the keyboard for its own window, and then the X server says nothing.
+    fn lend_mice(&mut self) {
+        let waited = self.mice.keys_taken.is_some_and(|since| since.elapsed() >= KEYS_TAKEN);
+        if self.mice.lent || !waited {
+            return;
+        }
+        say!("another program wants the keyboard and the mouse");
+        self.mice.lent = true;
+        self.pointer_gone();
+        self.after(LENT, Self::are_mice_needed);
+    }
+    /// The game's window can be gone or behind meanwhile, and then nobody tells us that it is over.
+    fn are_mice_needed(&mut self) {
+        if !self.mice.lent {
+            return;
+        }
+        if self.x.are_keys_held().unwrap_or(false) {
+            self.after(LENT, Self::are_mice_needed);
+        } else {
+            self.keys_are_back();
+        }
+    }
+    fn keys_are_back(&mut self) {
+        self.mice.keys_taken = None;
+        if std::mem::take(&mut self.mice.lent) {
+            self.look_when_let_go();
         }
     }
 

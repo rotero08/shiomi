@@ -1411,6 +1411,12 @@ Until 29 December our picture could only lie over a running game on KDE. What wa
 - `sprite_check_lost_focus` in Xwayland: as long as the player's pointer is over a surface of Wayland, the first pointer of the X server is over nothing, wherever it is put. That is why this only works under a window.
 - Xwayland's crash of part 23 needs a moment without any window under the mouse. With our picture as a window there is one, except when the mouse leaves. A program of Linux that hides its pointer gets the mouse back at once then.
 
+- **A click that brings the game back** (told by a player on Linux Mint, 30 December 2026). On Cinnamon our picture goes away while another program is in front. The click on the game's own title bar brought it back in the
+  middle of that click, and the engine took the mice. So the desktop never heard that the button was let go, and the window hung on the mouse. The same with a click in the game: 7 of 20 presses of 90 ms or more. Now our
+  picture waits until the button is let go (`Above::is_pressed_elsewhere`).
+- **Screenshot tools and menus** take the keyboard and the pointer of the X server for themselves. But that pointer stands where the game has it, so the box of `gnome-screenshot -a` was drawn somewhere else and too small. When
+  a program takes the keyboard, the game's window is told (`FocusOut` with the mode "grab"), and then the engine lends it the mice (`Above::lend_mice`). If a game takes the keyboard for its own window, nothing is told.
+
 **The keys** (without Wayland Shiomi asks the X server for its keys)
 
 - A menu on the Super key makes them deaf. Cinnamon holds the whole keyboard while Super is down and hands the next key on, but only to the window in front. So Shiomi asks for its keys there too. Xfce with the menu

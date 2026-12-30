@@ -1,0 +1,57 @@
+name: Something is wrong
+description: A game looks wrong, a click goes to the wrong place, Shiomi closes, or anything else that does not work.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for telling us! Only the first three fields are needed. English or Spanish, both are fine. / En inglés o en español, como prefieras.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: What did you do, what happened, and what did you expect? A picture or a short video helps a lot, you can drop it here.
+      placeholder: |
+        1. I made the game big as a window
+        2. I clicked on another program, and then on the game again
+        3. The window stuck to the mouse
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often?
+      options:
+        - Every time
+        - Sometimes
+        - Only once so far
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Your system
+      description: On Linux please also the desktop.
+      placeholder: Linux Mint 22 with Cinnamon, or Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Window or full screen?
+      options:
+        - Window
+        - Full screen
+        - Both
+        - It has nothing to do with that
+  - type: input
+    id: game
+    attributes:
+      label: Which game?
+      description: And where it comes from, for example Steam, Lutris or Wine. If it happens in every game, say so.
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: In Shiomi, open Settings, go to "Help", press "Copy a report" and paste it here. It says the version, the desktop and the graphics card, and it has no names of your games in it.
+      render: text

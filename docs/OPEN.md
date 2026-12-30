@@ -22,6 +22,13 @@ more and was right then, so these come rarely. **Why they come is not known**, n
 
 To look at one again: `python3 busy.py read out/busy.txt FROM TO` says whether the computer was busy at that moment, `python3 glass/twice.py LANE` whether the mouse moved twice.
 
+**After others tried it (30 December 2026)**
+
+- Linux Mint, once: "the game was on top of the screenshot tool". Not seen again on a whole Cinnamon with `gnome-screenshot` (its window, the whole screen, an area) and Flameshot. What was wrong with an area is repaired, see `FINDINGS.md`.
+- KDE, full screen: "I should be able to click the task bar and open other apps". Tried with the real panel and menu of KDE, and it was right every time: also when the game was a window before, with Shiomi's own bar, with 装甲悪鬼村正, with a
+  window that was small, big or put away, with a program that opens slowly, with the mouse already at the lower edge, and with a low bar that does not float and four desktops. So what the player saw is not known yet.
+- Without Wayland a click that comes 80 ms after another program was clicked can be lost. It was so before too.
+
 ## Known, with a reason
 
 **The mouse, over a game that already runs**

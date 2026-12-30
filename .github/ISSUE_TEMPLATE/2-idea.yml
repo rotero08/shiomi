@@ -1,0 +1,16 @@
+name: An idea
+description: Something that Shiomi could do, or could do better.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like?
+      description: English or Spanish, both are fine. / En inglés o en español, como prefieras.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: When would it help you?
+      description: If you know another program that does it well, name it.

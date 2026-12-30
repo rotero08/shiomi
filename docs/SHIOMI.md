@@ -80,6 +80,9 @@ built into every package (`.BUILDINFO`), and with them the name of your account.
 **A new game opens as a window** (since 30 December 2026). The bar of that window has a button for the whole screen, and a key does the same. Whoever wants the whole screen from the start says so under "New games". Files from before that day had the
 whole screen there without anybody choosing it, so it is changed once (`kept.rs`, `version`). The games that are in the list already stay as they are.
 
+**A game that is started here opens big at once**, as a window or in full screen, whatever is chosen beside the button "Start the game" (since 30 December 2026). The option "When it starts outside of Shiomi" is only
+for games that are started as always (`engines.rs`, `full_at_start`). A little window in front of the game, smaller than 320x240, does not count.
+
 **Games from Lutris** (`linux/launch.rs`, `library_of`, `ask`). Lutris gives a game more than what stands in its command. 装甲悪鬼村正 shows its window for some seconds and ends when it is started with only that command, with the same Proton in the same folder; which of the missing
 settings it needs is not known. So Shiomi asks Lutris to start it: it asks once for Lutris' list of games and keeps `lutris lutris:rungameid/N`. Commands that an older Shiomi remembered are repaired at the first start. A command that the person wrote stays. When Lutris is
 open already, a game that shall run on a small screen of its own may come up on the desktop instead, because the open Lutris starts it.

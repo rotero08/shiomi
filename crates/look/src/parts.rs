@@ -212,10 +212,10 @@ pub fn choices_of<T: Clone + PartialEq + 'static>(
 ) -> Div {
     let (id, paint) = (id.into(), cx.paint());
     let (ink, dim, selected) = (paint.ink, paint.dim, paint.selected);
-    let inner = (paint.radius - px(3.)).max(px(0.));
+    let inner = (paint.radius - px(4.)).max(px(0.));
     let pick = Rc::new(pick);
-    row().flex_wrap().p(px(3.)).rounded(paint.radius).bg(paint.hover).children(options.iter().enumerate().map(
-        |(n, (value, label))| {
+    row().flex_wrap().gap(px(3.)).p(px(4.)).rounded(paint.radius).bg(paint.hover).children(
+        options.iter().enumerate().map(|(n, (value, label))| {
             let (on, value, pick) = (value == current, value.clone(), pick.clone());
             row()
                 .id((id.clone(), n))
@@ -226,7 +226,7 @@ pub fn choices_of<T: Clone + PartialEq + 'static>(
                 .flex_1()
                 .justify_center()
                 .py(px(6.))
-                .px(px(9.))
+                .px(px(14.))
                 .rounded(inner)
                 .text_size(pt(13.))
                 .whitespace_nowrap()
@@ -235,8 +235,8 @@ pub fn choices_of<T: Clone + PartialEq + 'static>(
                 .hover(move |s| s.text_color(ink))
                 .on_click(move |_, window, cx| pick(value.clone(), window, cx))
                 .child(label.clone())
-        },
-    ))
+        }),
+    )
 }
 
 /// A line that can be ticked. The tick stands at its end.

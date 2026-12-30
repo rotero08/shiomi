@@ -203,7 +203,8 @@ Always	Siempre
 At the edge	En el borde
 Never	Nunca
 Pictures a second in the corner	Imágenes por segundo en la esquina
-When the game starts	Cuando se abre el juego
+When it starts outside of Shiomi	Cuando se abre fuera de Shiomi
+Started here, it opens in the size that you chose.	Si lo abres desde aquí, sale con el tamaño que elegiste.
 Stay normal	Queda normal
 Bigger window	Ventana más grande
 Start command	Comando de inicio
@@ -228,7 +229,7 @@ at the edge	en el borde
 never	nunca
 {} in full screen, {} in a window	{} en pantalla completa, {} en ventana
 numbers in the corner	números en la esquina
-stays normal	queda normal
+stays normal outside of Shiomi	queda normal fuera de Shiomi
 big at once	grande enseguida
 bigger window at once	ventana más grande enseguida
 1.25×	1,25×
