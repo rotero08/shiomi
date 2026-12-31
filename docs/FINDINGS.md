@@ -1417,6 +1417,10 @@ Until 29 December our picture could only lie over a running game on KDE. What wa
 - **Screenshot tools and menus** take the keyboard and the pointer of the X server for themselves. But that pointer stands where the game has it, so the box of `gnome-screenshot -a` was drawn somewhere else and too small. When
   a program takes the keyboard, the game's window is told (`FocusOut` with the mode "grab"), and then the engine lends it the mice (`Above::lend_mice`). If a game takes the keyboard for its own window, nothing is told.
 
+- **A menu over the whole desktop** (KDE, seen with a menu made with Quickshell). It lies above everything, also above the panel, and takes the keyboard. So a click on the panel only closes the menu, the game is in front again
+  at once, and our picture was above the panel 30 to 50 ms later. A second click on the panel was never possible. A game in its own full screen without us does the same. Now `above.js` remembers that such a menu was in front. If
+  it goes while the mouse is over the panel, the panel stays above our picture until the mouse leaves it.
+
 **The keys** (without Wayland Shiomi asks the X server for its keys)
 
 - A menu on the Super key makes them deaf. Cinnamon holds the whole keyboard while Super is down and hands the next key on, but only to the window in front. So Shiomi asks for its keys there too. Xfce with the menu

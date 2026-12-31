@@ -165,14 +165,60 @@ function raise(w) {
     if (raised) workspace.windowList().forEach(lower);
 }
 function lower(w) {
-    if (!raised || w === ours || w === glass || belongs(w) || floats(w) || w.layer <= raised.layer) return;
+    if (!raised || w === panel || w === ours || w === glass || belongs(w) || floats(w) || w.layer <= raised.layer) return;
     // Menus and hints come and go, and nobody sees them behind our picture.
     if (drawn(w) && !w.managed) return;
     workspace.constrain(w, raised);
     lowered.push(w);
 }
 
+// ---- a menu over the whole desktop ----
+
+// Some menus lie over everything, also over the panel. A click on the panel then only closes the menu. The game is in
+// front again at once, and our picture would hide the panel before the player can click a second time. So the panel
+// stays above it until the mouse leaves the panel.
+let menu = null;
+let panel = null;
+
+const inside = (at, g) => at.x >= g.x && at.y >= g.y && at.x < g.x + g.width && at.y < g.y + g.height;
+
+function inFront(w) {
+    // Between two windows there can be a moment with none.
+    if (!w) return;
+    const hid = menu;
+    menu = box(w) && w.layer > 5 && !picture(w) ? { on: w.frameGeometry } : null;
+    if (!hid || !belongs(w) || !inside(workspace.cursorPos, hid.on)) return;
+    keep(workspace.windowList().find(p => p.dock && !p.hidden && inside(workspace.cursorPos, p.frameGeometry)));
+}
+
+function keep(w) {
+    if (!w || !ours || panel) return;
+    panel = w;
+    if (lowered.includes(w)) {
+        lowered = lowered.filter(low => low !== w);
+        workspace.unconstrain(w, raised);
+    }
+    workspace.constrain(ours, w);
+    workspace.cursorPosChanged.connect(leave);
+}
+
+// The small pictures and menus that a panel opens belong to it.
+function leave() {
+    const mouse = workspace.cursorPos;
+    if (inside(mouse, panel.frameGeometry)) return;
+    if (!workspace.windowList().some(w => w.transientFor === panel && inside(mouse, w.frameGeometry))) lower(letGo());
+}
+
+function letGo() {
+    const w = panel;
+    panel = null;
+    workspace.cursorPosChanged.disconnect(leave);
+    if (ours) workspace.unconstrain(ours, w);
+    return w;
+}
+
 function gone(w) {
+    if (panel && (w === panel || w === ours)) letGo();
     lowered = lowered.filter(low => low !== w);
     if (raised === w) [raised, lowered] = [null, []];
     if (path && path.all[0] === w) standStill();
@@ -211,6 +257,7 @@ function take(w) {
     lower(w);
 }
 
+workspace.windowActivated.connect(inFront);
 workspace.windowAdded.connect(take);
 workspace.windowRemoved.connect(w => {
     gone(w);
