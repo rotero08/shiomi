@@ -129,3 +129,4 @@ To look at one again: `python3 busy.py read out/busy.txt FROM TO` says whether t
 - Pens, touch, Remote Desktop.
 - Three screens. Real several screens (two were tried in a test Windows, `WINDOWS.md` part 10).
 - Two screens with a program that knows the size of each screen and makes its own window bigger by itself when it goes to the other one.
+- **Windows, the big key twice at once (seen 30 December 2026, not explained):** in the test Windows, the second press sometimes did nothing when it came right after the game got big (4 of 12 runs of the test `starts`, mostly on a hot and busy computer). Pressing it again was not tried. It is not new: the version before did the same.
